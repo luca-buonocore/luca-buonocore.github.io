@@ -448,3 +448,69 @@ var scrollFx = [];          // functions run whenever the scroll position or lay
     try { v.pause(); } catch (e) {}
   });
 })();
+
+// ── Cursor: a hairline ring trailing an ink dot — the same ring-and-dot as the stops on the line.
+//    Four states: reading text (a typographic bar), link (the ring opens, faint ink wash),
+//    wireframe (ink-filled ring with a tracked label), pressed (it tightens). ──
+(function () {
+  if (REDUCE || !FINE_POINTER) return;
+
+  var LINK = 'a,button,[role="button"],.magnetic,.gnav,.lb-btn,.slide';
+  var SLIDE = '.slide';
+  var TEXT = '.hero-sub,.about-statement,.case-tag,.case-story,.info-text,.rec-text,.contact-sub,.mast-entry';
+
+  var root = document.documentElement;
+  var ring = document.createElement('div'); ring.className = 'cur-ring';
+  var dot = document.createElement('div'); dot.className = 'cur-dot';
+  var label = document.createElement('div'); label.className = 'cur-label';
+  [ring, dot, label].forEach(function (el) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); });
+  root.classList.add('cursor-on');
+
+  var x = -99, y = -99, rx = x, ry = y;      // dot is exact, ring trails
+  var scale = 1, want = 1, down = false, mode = null, idle = true;
+
+  function apply(m) {
+    if (m === mode) return;
+    mode = m;
+    ring.classList.toggle('is-fill', m === 'slide');
+    ring.classList.toggle('is-soft', m === 'link');
+    ring.classList.toggle('is-hide', m === 'text');
+    dot.classList.toggle('is-bar', m === 'text');
+    dot.classList.toggle('is-hide', m === 'slide');
+    label.classList.toggle('is-on', m === 'slide');
+    if (m === 'slide') label.textContent = 'Enlarge';
+    want = m === 'slide' ? 2.5 : m === 'link' ? 1.55 : 1;
+    wake();
+  }
+
+  function frame() {
+    rx += (x - rx) * 0.19; ry += (y - ry) * 0.19;
+    var s = want * (down ? 0.84 : 1);
+    scale += (s - scale) * 0.18;
+    var at = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    ring.style.transform = at + ' scale(' + scale.toFixed(3) + ')';
+    label.style.transform = at;
+    dot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    if (Math.abs(x - rx) < 0.1 && Math.abs(y - ry) < 0.1 && Math.abs(s - scale) < 0.002) { idle = true; return; }
+    requestAnimationFrame(frame);
+  }
+  function wake() { if (idle) { idle = false; requestAnimationFrame(frame); } }
+
+  document.addEventListener('mousemove', function (e) {
+    x = e.clientX; y = e.clientY;
+    if (!root.classList.contains('cursor-ready')) { rx = x; ry = y; root.classList.add('cursor-ready'); }
+    wake();
+  }, { passive: true });
+
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    apply(t.closest(SLIDE) ? 'slide' : t.closest(LINK) ? 'link' : t.closest(TEXT) ? 'text' : '');
+  }, { passive: true });
+
+  document.addEventListener('mousedown', function () { down = true; wake(); });
+  document.addEventListener('mouseup', function () { down = false; wake(); });
+  document.addEventListener('mouseleave', function () { root.classList.remove('cursor-ready'); });
+  document.addEventListener('mouseenter', function () { root.classList.add('cursor-ready'); });
+  window.addEventListener('blur', function () { down = false; root.classList.remove('cursor-ready'); });
+})();
