@@ -448,3 +448,69 @@ var scrollFx = [];          // functions run whenever the scroll position or lay
     try { v.pause(); } catch (e) {}
   });
 })();
+
+// ── Cursor: the ribbon. No shape, only the stroke: a tapering ink line trails the pointer,
+//    as if the page were being written on. Thicker over links, a caption over the wireframes,
+//    finer over reading text. Fine pointers only; otherwise the system cursor stays. ──
+(function () {
+  if (REDUCE || !FINE_POINTER) return;
+  var NS = 'http://www.w3.org/2000/svg', SEG = 17, SPAN = 22;
+  var LINK = 'a,button,[role="button"],.magnetic', SLIDE = '.slide';
+  var TEXT = '.hero-sub,.about-statement,.case-tag,.case-story,.info-text,.rec-text,.contact-sub,.mast-entry';
+  var WEIGHT = { '': 4.6, link: 7.8, slide: 10.9, text: 1.3 };   // width of the ribbon's head, per state
+
+  var root = document.documentElement;
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'cur-trail'); svg.setAttribute('aria-hidden', 'true');
+  var segs = [];
+  for (var i = SEG - 1; i >= 0; i--) {             // tail first, head last: the darkest piece paints on top
+    var l = document.createElementNS(NS, 'line'); svg.appendChild(l); segs[i] = l;
+  }
+  var label = document.createElement('div');
+  label.className = 'cur-label'; label.setAttribute('aria-hidden', 'true'); label.textContent = 'Enlarge';
+  document.body.appendChild(svg); document.body.appendChild(label);
+  root.classList.add('cursor-on');
+
+  var x = -99, y = -99, hx = x, hy = y, pts = [], w = WEIGHT[''], want = w, idle = true;
+
+  function frame() {
+    hx += (x - hx) * 0.19; hy += (y - hy) * 0.19;   // the lag is the whole point
+    w += (want - w) * 0.2;
+    pts.unshift({ x: hx, y: hy });
+    if (pts.length > SPAN) pts.length = SPAN;
+    var last = pts.length - 1;
+    for (var i = 0; i < SEG; i++) {
+      var t = i / SEG, fade = Math.pow(1 - t, 1.6);
+      var a = pts[Math.min(last, Math.round(t * (SPAN - 1)))];
+      var b = pts[Math.min(last, Math.round((i + 1) / SEG * (SPAN - 1)))];
+      var c = Math.round(10 + 245 * (1 - 0.95 * fade));   // fade by tone, not opacity: no beads where pieces meet
+      var s = segs[i];
+      s.setAttribute('x1', a.x.toFixed(1)); s.setAttribute('y1', a.y.toFixed(1));
+      s.setAttribute('x2', b.x.toFixed(1)); s.setAttribute('y2', b.y.toFixed(1));
+      s.setAttribute('stroke-width', Math.max(0.35, w * fade).toFixed(2));
+      s.style.stroke = 'rgb(' + c + ',' + c + ',' + c + ')';
+    }
+    label.style.transform = 'translate3d(' + hx.toFixed(1) + 'px,' + (hy + w / 2 + 14).toFixed(1) + 'px,0) translate(-50%,0)';
+    var tail = pts[last];
+    if (Math.hypot(x - hx, y - hy) < 0.1 && Math.hypot(tail.x - hx, tail.y - hy) < 0.4 && Math.abs(want - w) < 0.01) { idle = true; return; }
+    requestAnimationFrame(frame);
+  }
+  function wake() { if (idle) { idle = false; requestAnimationFrame(frame); } }
+
+  document.addEventListener('mousemove', function (e) {
+    x = e.clientX; y = e.clientY;
+    if (!root.classList.contains('cursor-ready')) { hx = x; hy = y; pts = [{ x: x, y: y }]; root.classList.add('cursor-ready'); }
+    wake();
+  }, { passive: true });
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var m = t.closest(SLIDE) ? 'slide' : t.closest(LINK) ? 'link' : t.closest(TEXT) ? 'text' : '';
+    want = WEIGHT[m];
+    label.classList.toggle('is-on', m === 'slide');
+    wake();
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { root.classList.remove('cursor-ready'); });
+  document.addEventListener('mouseenter', function () { root.classList.add('cursor-ready'); });
+  window.addEventListener('blur', function () { root.classList.remove('cursor-ready'); });
+})();

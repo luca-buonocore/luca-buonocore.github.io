@@ -288,3 +288,17 @@ a{color:inherit;text-decoration:none;}
   html{scroll-behavior:auto;}
   .js .reveal{opacity:1;transform:none;}
 }
+
+/* ---------- CURSOR: the ribbon ----------
+   No shape, only the stroke: a tapering ink ribbon trails the pointer, as if the
+   page were being written on. It thickens over links, carries a caption over the
+   wireframes and thins over reading text. Fine pointers only (set up in script.js). */
+html.cursor-on,html.cursor-on *{cursor:none !important;}
+.cur-trail{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible;z-index:200;pointer-events:none;
+  mix-blend-mode:multiply;opacity:0;transition:opacity .25s ease;}
+.cur-trail line{stroke-linecap:round;fill:none;}
+.cur-label{position:fixed;left:0;top:0;z-index:201;pointer-events:none;font-family:var(--font-label);font-size:.5rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .18s ease;
+  background:var(--paper);padding:3px 5px 2px 7px;}   /* paper behind the caption, as on .case-meta: legible over busy screens */
+.cursor-ready .cur-trail{opacity:1;}
+.cursor-ready .cur-label.is-on{opacity:1;}
