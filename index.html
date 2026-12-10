@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" type="text/css" href="style.css?v=36">
+<link rel="stylesheet" type="text/css" href="style.css?v=37">
 </head>
 <body>
 
@@ -183,11 +183,40 @@
     </div>
   </article>
 
-  <!-- 02 SKILLFORGE -->
+  <!-- 02 LIVEPLAYER: the entry is a record (sleeve, ink record, liner notes) -->
+  <article class="case case-lp reveal" id="liveplayer">
+    <div class="lp-scroll">
+      <div class="lp-pin wrap">
+        <div class="case-index lp-index"><span class="case-no">02</span><span class="case-name">LivePlayer</span></div>
+        <div class="lp-stage">
+          <div class="lp-record" tabindex="0" role="slider" aria-label="Turn the record to read the liner notes"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% of the liner notes">
+            <svg class="lp-disc" viewBox="0 0 400 400" aria-hidden="true"></svg>
+            <span class="lp-sheen" aria-hidden="true"></span>
+          </div>
+          <div class="lp-sleeve" aria-hidden="true">
+            <span class="lp-s-top"><span>N° 02</span><span>LP · 33⅓</span></span>
+            <span class="lp-s-title"><em>Live</em>Player</span>
+            <span class="lp-s-foot"><span>A record by Luca Buonocore</span><span>2026</span></span>
+          </div>
+        </div>
+        <div class="lp-side">
+          <p class="case-tag lp-tag">A music player that behaves like a record collection.</p>
+          <p class="case-meta">Solo · Product, design &amp; build · 2026 <span class="flag flag-info">● In use</span></p>
+          <p class="lp-side-label">Liner notes</p>
+          <p class="lp-notes">LivePlayer is the music player I wanted for myself, on iPhone. You scroll through your albums like flipping through a stack of vinyls, the record slides out of its sleeve when you open one, and you scrub a song by turning the disc. The network is only for adding music; everything else works on a plane. I built it end to end, a Flutter app and a small home server in Python that fetches new tracks and keeps devices in sync, with more than 200 automated tests behind it. 30 people use it today, and it taught me to think through every detail when I design the experience of a piece of software.</p>
+          <p class="lp-sign">Luca</p>
+          <p class="lp-hint"><span>Scroll, or turn the record</span><a class="lp-try" href="mailto:lucabuonocore.03@gmail.com?subject=LivePlayer&body=Hi%20Luca%2C%20I%27ve%20seen%20LivePlayer%20on%20your%20portfolio%20and%20I%27d%20like%20to%20try%20it%21">Ask to try it ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 SKILLFORGE -->
   <article class="case reveal">
     <div class="wrap">
       <header class="case-head">
-        <div class="case-index"><span class="case-no">02</span><span class="case-name">SkillForge</span></div>
+        <div class="case-index"><span class="case-no">03</span><span class="case-name">SkillForge</span></div>
         <p class="case-tag">An e-sports coaching marketplace: validated with data, halted with discipline.</p>
         <p class="case-meta">Solo · Product Discovery · Dec 2023 – Feb 2024 <span class="flag flag-warm">● Halted on purpose</span></p>
       </header>
@@ -195,11 +224,11 @@
     </div>
   </article>
 
-  <!-- 03 FITGYM44 -->
+  <!-- 04 FITGYM44 -->
   <article class="case reveal">
     <div class="wrap">
       <header class="case-head">
-        <div class="case-index"><span class="case-no">03</span><span class="case-name">FitGYM44</span></div>
+        <div class="case-index"><span class="case-no">04</span><span class="case-name">FitGYM44</span></div>
         <p class="case-tag">A fitness SaaS, specified module by module in 135+ pages.</p>
         <p class="case-meta">Project Lead · University project · Sep 2023 – Feb 2024 <span class="flag flag-info">● Final grade 28/30</span></p>
       </header>
@@ -297,6 +326,6 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>

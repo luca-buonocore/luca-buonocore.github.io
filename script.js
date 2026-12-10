@@ -449,6 +449,97 @@ var scrollFx = [];          // functions run whenever the scroll position or lay
   });
 })();
 
+// LivePlayer: the record slides out of its sleeve as the entry arrives; then the scroll turns it,
+// and as it turns the liner notes light up word by word, as if the record were playing them.
+// Turn it by hand (or with the arrow keys) to scrub back and forth through the words.
+(function () {
+  var art = document.getElementById('liveplayer');
+  if (!art) return;
+  var rec = art.querySelector('.lp-record'), svg = art.querySelector('.lp-disc'), notes = art.querySelector('.lp-notes');
+  var SPAN = 720;                                                     // two turns play the whole notes
+
+  notes.innerHTML = notes.textContent.trim().split(/\s+/).map(function (w) { return '<span class="lw">' + w + '</span>'; }).join(' ');
+  var words = notes.querySelectorAll('.lw');
+
+  // the record, drawn in ink: grooves, a few track gaps, a paper label
+  var g = '<g class="lp-turn"><circle cx="200" cy="200" r="198" fill="#0a0a0a"/>';
+  for (var r = 72; r <= 192; r += 2.6) g += '<circle cx="200" cy="200" r="' + r.toFixed(1) + '" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width=".7"/>';
+  [96, 124, 150, 174].forEach(function (r) { g += '<circle cx="200" cy="200" r="' + r + '" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6"/>'; });
+  g += '<circle cx="200" cy="200" r="64" fill="#fff"/><circle cx="200" cy="200" r="59" fill="none" stroke="#0a0a0a" stroke-width=".7"/>'
+     + '<path id="lpArc" d="M200,200 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" fill="none"/>'
+     + '<text font-family="Jost,sans-serif" font-size="8.2" letter-spacing="2.6" fill="#0a0a0a"><textPath href="#lpArc">LIVEPLAYER · SIDE A · A RECORD BY LUCA BUONOCORE · 2026 ·</textPath></text>'
+     + '<text x="200" y="207" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="22" fill="#0a0a0a">LP</text>'
+     + '<circle cx="200" cy="200" r="3.6" fill="#fff" stroke="#0a0a0a" stroke-width=".8"/></g>';
+  svg.innerHTML = g;
+  var turn = svg.querySelector('.lp-turn');
+  turn.style.transformOrigin = '200px 200px';
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scrollAngle = 0, hand = 0, shown = 0, out = 0, lit = -1, idle = true;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function target() { return clamp(scrollAngle + hand, 0, SPAN); }
+
+  function measure() {
+    var vh = window.innerHeight, r = art.getBoundingClientRect();
+    out = ease(clamp((vh - r.top) / (vh * 0.75), 0, 1));             // the record leaves its sleeve as the entry arrives
+    var pinned = getComputedStyle(art.querySelector('.lp-pin')).position === 'sticky';
+    var p = pinned ? clamp(-r.top / ((r.height - vh) * 0.92), 0, 1)   // desktop: pinned while it plays; the notes end just before it lets go
+                   : clamp((vh * 0.85 - notes.getBoundingClientRect().top) / (notes.offsetHeight + vh * 0.3), 0, 1);   // phone: as the notes scroll by
+    scrollAngle = p * SPAN;
+    wake();
+  }
+  function paint() {
+    shown += (target() - shown) * 0.16;
+    rec.style.transform = 'translateX(' + (53 * out).toFixed(2) + '%)';
+    turn.style.transform = 'rotate(' + shown.toFixed(2) + 'deg)';
+    var n = Math.round(shown / SPAN * words.length);
+    if (n !== lit) {
+      lit = n;
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+      var pct = Math.round(n / words.length * 100);
+      rec.setAttribute('aria-valuenow', pct); rec.setAttribute('aria-valuetext', pct + '% of the liner notes');
+    }
+    if (Math.abs(target() - shown) < 0.05) { idle = true; return; }
+    requestAnimationFrame(paint);
+  }
+  function wake() { if (idle) { idle = false; requestAnimationFrame(paint); } }
+
+  if (REDUCED) {                                                       // no spin: the notes readable at once
+    rec.style.transform = 'translateX(53%)';
+    for (var k = 0; k < words.length; k++) words[k].classList.add('on');
+    return;
+  }
+
+  // turn it by hand: the change of angle around the record's centre
+  var dragging = false, last = 0;
+  function angleAt(e) {
+    var b = rec.getBoundingClientRect();
+    return Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * 180 / Math.PI;
+  }
+  rec.addEventListener('pointerdown', function (e) { dragging = true; last = angleAt(e); rec.setPointerCapture(e.pointerId); });
+  rec.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var a = angleAt(e), d = a - last;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    last = a;
+    hand = clamp(scrollAngle + hand + d, 0, SPAN) - scrollAngle;
+    wake();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { rec.addEventListener(t, function () { dragging = false; }); });
+  rec.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    hand = clamp(target() + step * SPAN / 10, 0, SPAN) - scrollAngle;
+    wake();
+  });
+
+  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+})();
+
 // ── Cursor: the ribbon. No shape, only the stroke: a tapering ink line trails the pointer,
 //    as if the page were being written on. Thicker over links, a caption over the wireframes,
 //    finer over reading text. Fine pointers only; otherwise the system cursor stays. ──

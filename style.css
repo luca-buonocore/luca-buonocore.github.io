@@ -289,6 +289,55 @@ a{color:inherit;text-decoration:none;}
   .js .reveal{opacity:1;transform:none;}
 }
 
+/* ---------- LivePlayer: the entry is a record ----------
+   A sleeve set in Bodoni, an ink record sliding out of it (as in the app), a tracklist
+   for the story. Scrolling turns the record and plays the story track by track;
+   the record can be turned by hand, like the app's player. Ink and paper only. */
+.case-lp{padding-block:0;}
+.lp-scroll{position:relative;height:260vh;}
+.lp-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;gap:clamp(2rem,5vw,4.5rem);}
+.lp-index{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}   /* for the metro stop and screen readers */
+.lp-stage{position:relative;width:100%;aspect-ratio:3/2;}
+.lp-sleeve{position:absolute;left:0;top:0;width:66.667%;height:100%;z-index:2;background:var(--paper);border:1px solid var(--ink);
+  display:flex;flex-direction:column;justify-content:space-between;padding:clamp(.9rem,2vw,1.5rem);
+  box-shadow:10px 0 22px -14px rgba(0,0,0,.35);}
+.lp-s-top,.lp-s-foot{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-label);font-size:.58rem;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink);}
+.lp-s-title{font-family:var(--font-display);font-weight:400;font-optical-sizing:none;font-variation-settings:'opsz' 40;
+  font-size:clamp(3rem,7vw,6.4rem);line-height:.82;letter-spacing:-.04em;margin-left:-.04em;}
+.lp-s-title em{display:block;font-style:italic;}
+.lp-record{position:absolute;top:3%;left:2%;width:62.667%;aspect-ratio:1;z-index:1;border-radius:50%;outline:none;
+  touch-action:none;will-change:transform;}
+.lp-record:focus-visible{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink);}
+.lp-disc{display:block;width:100%;height:100%;overflow:visible;}
+.lp-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg,transparent 0 18deg,rgba(255,255,255,.13) 34deg,transparent 52deg 198deg,rgba(255,255,255,.09) 214deg,transparent 232deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 32.5%,#000 33%);mask:radial-gradient(circle,transparent 0 32.5%,#000 33%);}
+.lp-tag{margin:0;}
+.lp-side .case-meta{margin-bottom:1.4rem;}
+.lp-side-label{margin:0 0 .7rem;font-family:var(--font-label);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);
+  border-top:1px solid var(--hair);padding-top:.8rem;}
+.lp-notes{margin:0;font-size:clamp(1.08rem,1.4vw,1.22rem);line-height:1.42;color:var(--ink);max-width:34em;}
+.lp-notes .lw{opacity:.13;transition:opacity .25s ease;}            /* the same light as the site's other stories */
+.lp-notes .lw.on{opacity:1;}
+.lp-sign{margin:.6rem 0 0;font-family:var(--font-display);font-optical-sizing:none;font-variation-settings:'opsz' 14;
+  font-style:italic;font-size:1.5rem;line-height:1;color:var(--ink);}
+.lp-sign::before{content:"\2014\00A0";}
+.lp-hint{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:1.6rem 0 0;font-family:var(--font-label);
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);}
+.lp-try{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;}
+@media (max-width:860px){
+  .lp-scroll{height:auto;}
+  .lp-pin{position:static;height:auto;grid-template-columns:minmax(0,1fr);padding-block:clamp(2.6rem,5vw,4.4rem);}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-scroll{height:auto;}
+  .lp-pin{position:static;height:auto;padding-block:3rem;}
+  .lp-notes .lw{opacity:1;}
+}
+.lp-side{background:radial-gradient(120% 130% at 50% 45%, rgba(255,255,255,.92) 55%, rgba(255,255,255,0) 100%);}   /* keeps the metro line off the notes */
+
 /* ---------- CURSOR: the ribbon ----------
    No shape, only the stroke: a tapering ink ribbon trails the pointer, as if the
    page were being written on. It thickens over links, carries a caption over the
