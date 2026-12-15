@@ -1,0 +1,33 @@
+/* The Live hub on the home page: a brain in the middle, three products wired to it. */
+.hub{background:var(--paper) content-box;z-index:1;overflow:hidden;}
+.hub-title{font-size:min(9.2vw,7.2rem);line-height:.95;margin-bottom:0;text-align:center;margin-left:0;}
+.hub-stage{position:relative;display:grid;align-items:center;justify-items:center;
+  grid-template:auto auto / minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);column-gap:0;margin-top:clamp(.5rem,2vw,1.5rem);}
+.hub-brain{grid-area:1 / 2;width:min(100%,64svh);aspect-ratio:1/.92;display:block;position:relative;z-index:1;}
+.hub-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none;}
+.hub-wires path{fill:none;stroke:var(--ink);stroke-width:1.2;transition:stroke-width .25s ease;}
+.hub-wires path.on{stroke-width:3;}
+.hub-wires circle{fill:var(--ink);}
+.hub-node{position:relative;z-index:2;display:block;}
+.hub-node:focus-visible{outline:1px solid var(--ink);outline-offset:10px;}
+.hub-name{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.5rem,2.15vw,2rem);}
+.hub-name .live-icon{width:clamp(56px,5vw,72px);height:auto;}
+/* the bar: the brand's one ornament, in the product's color when you point at it */
+.hub-node::after{content:'';display:block;width:0;height:6px;margin-top:.7rem;background:var(--live);transition:width .3s ease;}
+.hub-node:hover::after,.hub-node:focus-visible::after{width:48px;}
+.hub-title .live-logo{height:.7em;margin:0 .2em 0 .22em;}
+.hub:has(.hub-player:is(:hover,:focus-visible)) .hub-title{--live-dot:#d0574f;}
+.hub:has(.hub-bot:is(:hover,:focus-visible)) .hub-title{--live-dot:#2346d6;}
+.hub:has(.hub-fit:is(:hover,:focus-visible)) .hub-title{--live-dot:#0f8a4f;}
+.hub-claim{margin:1.4rem 0 0;text-align:center;font-family:var(--font);font-style:italic;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.3;}
+.hub-state{display:block;margin-top:.8rem;font-family:var(--font-label);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;}
+.hub-player{--side:left;grid-area:1 / 1;justify-self:start;}
+.hub-bot{--side:right;grid-area:1 / 3;justify-self:end;}
+.hub-fit{--side:down;grid-area:2 / 1 / 3 / 4;margin-top:3rem;}
+
+@media (max-width:860px){
+  .hub-stage{grid-template:none / minmax(0,1fr);row-gap:2.2rem;}
+  .hub-brain{grid-area:auto;width:min(100%,30rem);}
+  .hub-node{--side:list;grid-area:auto;justify-self:start;text-align:left;margin:0 0 0 2.6rem;}
+  .hub-name{font-size:clamp(1.6rem,7.4vw,2.2rem);}
+}

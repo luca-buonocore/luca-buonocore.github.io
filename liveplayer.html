@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="theme-color" content="#121212"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LivePlayer · Luca Buonocore</title>
+<meta name="description" content="LivePlayer, a case study: the job behind a music player that behaves like a record collection. Open a record and try it yourself."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="live/live.css?v=5">
+<link rel="stylesheet" href="live/brand.css?v=5">
+<link rel="stylesheet" href="live/tale.css?v=7">
+<link rel="stylesheet" href="live/player.css?v=8">
+</head>
+<body class="live p-player">
+
+<header class="wrap live-head">
+  <a class="live-back" href="index.html#live" aria-label="Back to the Live ecosystem"><svg class="live-arrow" viewBox="0 0 26 12" aria-hidden="true"><path d="M26 6H1M6.5 .8L1.2 6 6.5 11.2"/></svg><svg class="live-logo" viewBox="11 5 178 88" aria-hidden="true"><path d="M18 5.5V92.5M48 35.5V92.5M128.5 64H181A23 23 0 1 0 174 81"/><path class="v" d="M62.3 35.5H76.8L94 69.9 111.2 35.5H125.7L97.2 92.5H90.8Z"/><circle cx="48" cy="17" r="8.5"/></svg></a>
+</header>
+
+<main>
+  <div class="wrap tale-open">
+    <h1 class="live-brand"><img class="live-icon" src="live/brand/icon-player.svg" width="128" height="128" alt=""/><span class="live-name">LivePlayer</span></h1>
+    <span class="live-bar"></span>
+    <p class="about-statement tale-lead">I had music for every moment and no record collection. So I built the player I wanted for myself.</p>
+    <p class="tale-text">Solo project, 2026. Product, design and code, on iPhone and Windows.</p>
+  </div>
+
+  <div class="wrap"><div class="stage">
+    <div class="app" id="app" role="group" aria-label="LivePlayer, interactive"><noscript>LivePlayer needs JavaScript to run here.</noscript></div>
+    <p class="live-under"><span>Every artist here is made up.</span><a href="mailto:lucabuonocore.03@gmail.com?subject=LivePlayer&body=Hi%20Luca%2C%20I%27ve%20seen%20LivePlayer%20on%20your%20portfolio%20and%20I%27d%20like%20to%20try%20it%21">Ask for the full app ↗</a></p>
+  </div>
+  </div>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">01 <span>The problem</span></p>
+      <h2>Music became a list with a search box.</h2>
+    </div>
+    <div class="prose">
+      <p>A search box is perfect when you know what you want to hear. Most evenings you don’t. You want to look at what you have and let something catch your eye, the way you would in front of a shelf.</p>
+      <p>A list can’t do that. Every album is a row of text with a small picture, and the one you loved last year looks exactly like the one you played once.</p>
+    </div>
+  </section>
+
+  <section class="wrap tale-turn">
+    <p class="ch-no">02 <span>The job</span></p>
+    <h2 class="job job-main"><span>When</span> I feel like listening to a record, <span>I want to</span> pick it from a collection that is mine, <span>so I can</span> stay with it instead of looking for the next thing.</h2>
+  </section>
+
+  <section class="wrap rivals">
+    <h3>What already gets hired for it</h3>
+    <dl>
+      <div><dt>A streaming app</dt><dd>Has everything, everywhere.</dd><dd>Nothing in it feels chosen. It is built to find the next song, not to stay with this one.</dd></div>
+      <div><dt>A shelf of vinyl</dt><dd>You see it, touch it, and play it from the first track to the last.</dd><dd>It stays at home.</dd></div>
+    </dl>
+    <p class="tale-text">I took the second as the model and the phone as the constraint. The job has four parts, and each one explains a choice in the product.</p>
+  </section>
+
+  <section class="wrap leaf ">
+    <div class="leaf-text">
+      <p class="ch-no">Job 1 <span>Choose</span></p>
+      <h3 class="job"><span>When</span> I don’t know what to play, <span>I want to</span> go through what I own, <span>so I can</span> recognize it instead of remembering it.</h3>
+      <p>The library opens on a stack of sleeves, nearly as wide as the phone. One finger goes through all of them, and the one you stop at comes to the front.</p>
+      <p class="cost"><span>The trade-off</span> A stack is slower than a list when you already know the title. So search has its own place, on Home, and on a computer the stack becomes a page of titles with one cover beside them.</p>
+    </div>
+    <figure class="fig-stack" data-fig="stack"></figure>
+  </section>
+
+  <section class="wrap leaf flip-side">
+    <div class="leaf-text">
+      <p class="ch-no">Job 2 <span>Stay</span></p>
+      <h3 class="job"><span>When</span> I open an album, <span>I want to</span> hold it like an object, <span>so I can</span> listen to it as a whole.</h3>
+      <p>The record slides out of its sleeve and the songs sit on side A and side B. Turn the sleeve over and there is a back, with the tracklist and the lengths, printed in the colors of the front. Lists play in order.</p>
+      <p class="cost"><span>The trade-off</span> Shuffle waits until you ask for it. When the record is over, it starts again from the first song, unless you choose otherwise.</p>
+    </div>
+    <figure class="fig-back" data-fig="back"></figure>
+  </section>
+
+  <section class="wrap leaf ">
+    <div class="leaf-text">
+      <p class="ch-no">Job 3 <span>Find the moment</span></p>
+      <h3 class="job"><span>When</span> a part of a song is in my head, <span>I want to</span> get there by hand, <span>so I can</span> hear it without aiming at a thin line.</h3>
+      <p>You put a finger on the disc and turn it. Forward, back, as far as you like: one turn is twenty seconds, and the song follows your hand.</p>
+      <p class="cost"><span>The trade-off</span> Crossing a whole song takes many turns. The bar stayed, under the disc, for the long jumps.</p>
+    </div>
+    <figure class="fig-disc" data-fig="disc"></figure>
+  </section>
+
+  <section class="wrap leaf leaf-pair">
+    <div class="leaf-text">
+      <p class="ch-no">Job 3 <span>What I got wrong</span></p>
+      <h2>The half record was the better picture. The whole one does the job.</h2>
+      <p>My first phone player showed half a record, cut by the edge of the screen. Once you could turn it by hand, there was no room left to swipe the player away. Three days later I gave up the composition and put the whole record in the middle.</p>
+    </div>
+    <div class="fig-pair">
+      <figure><img src="live/half.webp?v=2" width="780" height="1472" loading="lazy" alt="The player with half a record, cut by the left edge of the screen"/><figcaption>December 2, redrawn</figcaption></figure>
+      <figure><img src="live/whole.webp?v=2" width="780" height="1472" loading="lazy" alt="The player with the whole record in the middle"/><figcaption>December 5</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">Job 4 <span>Count on it</span></p>
+      <h3 class="job"><span>When</span> there is no signal, <span>I want to</span> press play anyway, <span>so I can</span> trust that my music is there.</h3>
+    </div>
+    <div class="prose">
+      <p>A shelf doesn’t need a connection. The network is only for adding music; everything already in the collection lives on the phone and works on a plane.</p>
+      <p class="cost"><span>The trade-off</span> Music has to be added before you leave, and it takes up space. I accepted both: a collection is something you keep.</p>
+    </div>
+  </section>
+
+  <section class="wrap tale-end">
+    <p class="tale-big">30</p>
+    <div>
+      <p class="ch-no">03 <span>The outcome</span></p>
+      <p class="tale-end-lead">people use it today. It started with one, me.</p>
+      <p class="tale-text">I built it end to end: a Flutter app, a small home server in Python that fetches new tracks and keeps the devices in sync, and more than 200 automated tests behind them.</p>
+      <p class="tale-text">Thirty people tell me the job isn’t only mine. They don’t tell me which of the four they come back for. That is the next question to ask them: what they used before, and what they were doing the last time they opened it.</p>
+    </div>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">04 <span>What I learned</span></p>
+      <h2>A metaphor is not a reason.</h2>
+    </div>
+    <div class="prose">
+      <p>Vinyl was full of ideas that looked good. Looking back, the ones that stayed are the ones that do something: the stack helps you choose, the sleeve helps you stay, the disc helps you find. The half record only looked the part, so it went.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="wrap live-next" aria-label="The other Live products">
+  <a class="p-bot" href="livebot.html"><img class="live-icon" src="live/brand/icon-bot.svg" width="44" height="44" alt=""/><span class="live-name">LiveBot</span></a>
+  <a class="p-fit" href="livefitness.html"><img class="live-icon" src="live/brand/icon-fitness.svg" width="44" height="44" alt=""/><span class="live-name">LiveFitness</span></a>
+</nav>
+
+<script src="live/data.js?v=2"></script>
+<script src="live/sound.js?v=2"></script>
+<script src="live/live.js?v=12"></script>
+<script src="live/tale.js?v=6"></script>
+</body>
+</html>

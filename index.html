@@ -6,8 +6,10 @@
 <title>Luca Buonocore · Product Manager · AI × Product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" type="text/css" href="style.css?v=38">
+<link rel="stylesheet" href="live/brand.css?v=5">
+<link rel="stylesheet" href="live/hub.css?v=4">
 </head>
 <body>
 
@@ -129,6 +131,21 @@
   </article>
 </section>
 
+<!-- LIVE: the ecosystem, a brain with three products wired to it -->
+<section class="sec hub" id="live">
+  <div class="wrap">
+    <h2 class="mega hub-title">Try the <svg class="live-logo" viewBox="11 5 178 88" role="img" aria-label="Live"><path d="M18 5.5V92.5M48 35.5V92.5M128.5 64H181A23 23 0 1 0 174 81"/><path class="v" d="M62.3 35.5H76.8L94 69.9 111.2 35.5H125.7L97.2 92.5H90.8Z"/><circle cx="48" cy="17" r="8.5"/></svg> ecosystem</h2>
+    <p class="hub-claim">Own the way you live.</p>
+    <div class="hub-stage">
+      <svg class="hub-wires" aria-hidden="true"></svg>
+      <canvas class="hub-brain" role="img" aria-label="An engraved brain, the hub of the three Live products"></canvas>
+      <a class="hub-node hub-player p-player" href="liveplayer.html"><span class="hub-name"><img class="live-icon" src="live/brand/icon-player.svg" width="72" height="72" alt=""/><span class="live-name">LivePlayer</span></span><span class="hub-state">Try it ↗</span></a>
+      <a class="hub-node hub-bot p-bot" href="livebot.html"><span class="hub-name"><img class="live-icon" src="live/brand/icon-bot.svg" width="72" height="72" alt=""/><span class="live-name">LiveBot</span></span><span class="hub-state">Building</span></a>
+      <a class="hub-node hub-fit p-fit" href="livefitness.html"><span class="hub-name"><img class="live-icon" src="live/brand/icon-fitness.svg" width="72" height="72" alt=""/><span class="live-name">LiveFitness</span></span><span class="hub-state">Building</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section class="sec" id="projects">
   <div class="wrap">
@@ -204,8 +221,8 @@
           <p class="case-tag lp-tag">A music player that behaves like a record collection.</p>
           <p class="case-meta">Solo · Product, design &amp; build · 2026 <span class="flag flag-info">● In use</span></p>
           <p class="lp-side-label">Liner notes</p>
-          <p class="lp-notes">LivePlayer is the music player I wanted for myself, on iPhone. You scroll through your albums like flipping through a stack of vinyls, the record slides out of its sleeve when you open one, and you scrub a song by turning the disc. The network is only for adding music; everything else works on a plane. I built it end to end, a Flutter app and a small home server in Python that fetches new tracks and keeps devices in sync, with more than 200 automated tests behind it. 30 people use it today, and it taught me to think through every detail when I design the experience of a piece of software.</p>
-          <p class="lp-hint"><span>Scroll, or turn the record</span><a class="lp-try" href="mailto:lucabuonocore.03@gmail.com?subject=LivePlayer&body=Hi%20Luca%2C%20I%27ve%20seen%20LivePlayer%20on%20your%20portfolio%20and%20I%27d%20like%20to%20try%20it%21">Ask to try it ↗</a></p>
+          <p class="lp-notes">LivePlayer is the music player I wanted for myself, on iPhone. You scroll through your albums like flipping through a stack of vinyls, the record slides out of its sleeve when you open one, and you scrub a song by turning the disc. The network is only for adding music; everything else works on a plane. I built it end to end, and it taught me to think through every detail when I design the experience of a piece of software.</p>
+          <p class="lp-hint"><span>Scroll, or turn the record</span><a class="lp-try" href="liveplayer.html">Try it ↗</a></p>
         </div>
       </div>
     </div>
@@ -325,6 +342,7 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=22"></script>
+<script src="script.js?v=23"></script>
+<script src="live/hub.js?v=6"></script>
 </body>
 </html>

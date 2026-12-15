@@ -352,8 +352,8 @@ var scrollFx = [];          // functions run whenever the scroll position or lay
   // Each stop sits in the empty gap above its section, so its label never lands on the text
   function stopList() {
     var list = [{ el: document.getElementById('about'), label: 'About' }];
-    document.querySelectorAll('.case').forEach(function (c) {
-      list.push({ el: c, label: c.querySelector('.case-name').textContent.trim() });
+    document.querySelectorAll('.case, #live').forEach(function (c) {
+      list.push({ el: c, label: c.id === 'live' ? 'Live' : c.querySelector('.case-name').textContent.trim() });
     });
     list.push({ el: document.getElementById('details'), label: 'Details' });
     list.push({ el: document.getElementById('contact'), label: 'Contact' });

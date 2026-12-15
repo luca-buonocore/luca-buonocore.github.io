@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LiveFitness · Luca Buonocore</title>
+<meta name="description" content="LiveFitness, a training app with a kettlebell that takes it personally. Building."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="live/live.css?v=5">
+<link rel="stylesheet" href="live/brand.css?v=5">
+</head>
+<body class="live p-fit">
+
+<header class="wrap live-head">
+  <a class="live-back" href="index.html#live" aria-label="Back to the Live ecosystem"><svg class="live-arrow" viewBox="0 0 26 12" aria-hidden="true"><path d="M26 6H1M6.5 .8L1.2 6 6.5 11.2"/></svg><svg class="live-logo" viewBox="11 5 178 88" aria-hidden="true"><path d="M18 5.5V92.5M48 35.5V92.5M128.5 64H181A23 23 0 1 0 174 81"/><path class="v" d="M62.3 35.5H76.8L94 69.9 111.2 35.5H125.7L97.2 92.5H90.8Z"/><circle cx="48" cy="17" r="8.5"/></svg></a>
+</header>
+
+<main class="wrap">
+  <div class="live-top">
+    <h1 class="live-brand"><img class="live-icon" src="live/brand/icon-fitness.svg" width="128" height="128" alt=""/><span class="live-name">LiveFitness</span></h1>
+    <span class="live-bar"></span>
+    <p class="case-tag">A training app with a kettlebell that takes it personally. Bruno celebrates when you train and makes a scene when you skip. How big a scene is up to you.</p>
+    <p class="live-state">Building</p>
+  </div>
+  <div class="win gym">
+    <div class="today">
+      <p class="when">Tuesday, week 3</p>
+      <h2>Legs today</h2>
+      <span class="live-bar"></span>
+      <ul class="sets">
+        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Squat<span>4 × 8</span></button></li>
+        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Lunges<span>3 × 10</span></button></li>
+        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Romanian deadlift<span>3 × 8</span></button></li>
+      </ul>
+      <p class="fact" aria-live="polite">3 exercises, about 45 min.</p>
+      <div class="acts"><button type="button" class="go" data-act="finish">Finish workout</button><button type="button" class="no" data-act="skip">Skip today</button><button type="button" class="no" data-act="again" hidden>Start over</button></div>
+    </div>
+    <div class="side">
+      <div class="bruno"><img src="live/brand/bruno-happy.svg" width="330" height="330" alt="Bruno, a green kettlebell with a face, happy"/></div>
+      <div class="push" aria-live="polite"><img class="live-icon" src="live/brand/icon-fitness.svg" width="44" height="44" alt=""/><b>Bruno</b><p>Legs today! I have been waiting since yesterday!</p></div>
+      <div class="tabs" role="group" aria-label="How Bruno talks to you"><button type="button" data-mood="gentle" aria-pressed="false">Gentle</button><button type="button" data-mood="dry" aria-pressed="false">Dry</button><button type="button" data-mood="wry" aria-pressed="false">Wry</button><button type="button" data-mood="drama" aria-pressed="true">Full drama</button></div>
+    </div>
+  </div>
+  <p class="win-note">Illustration. Whatever the level, Bruno never talks about your body.</p>
+</main>
+
+<nav class="wrap live-next" aria-label="The other Live products">
+  <a class="p-player" href="liveplayer.html"><img class="live-icon" src="live/brand/icon-player-small.svg" width="44" height="44" alt=""/><span class="live-name">LivePlayer</span></a>
+  <a class="p-bot" href="livebot.html"><img class="live-icon" src="live/brand/icon-bot.svg" width="44" height="44" alt=""/><span class="live-name">LiveBot</span></a>
+</nav>
+
+<script src="live/fitness.js?v=1"></script>
+</body>
+</html>

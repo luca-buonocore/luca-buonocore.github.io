@@ -1,0 +1,26 @@
+/* Live: the page is the portfolio's, the window inside is LivePlayer's. */
+@font-face{font-family:Syne;src:url(fonts/Syne-Bold.ttf);font-weight:700;font-display:swap;}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Regular.ttf);font-weight:400;font-display:swap;}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-SemiBold.ttf);font-weight:600 700;font-display:swap;}
+@font-face{font-family:SpaceMono;src:url(fonts/SpaceMono-Regular.ttf);font-weight:400;font-display:swap;}
+@font-face{font-family:SpaceMono;src:url(fonts/SpaceMono-Bold.ttf);font-weight:700;font-display:swap;}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf);font-display:swap;}
+
+.live{min-height:100vh;display:flex;flex-direction:column;}
+.live>.wrap{width:100%;box-sizing:border-box;}
+.live main{flex:1;}
+.live-head{padding-block:clamp(1.2rem,2.4vw,1.8rem);}
+.live-back,.live-under,.live-state{font-family:var(--font-label);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;}
+.live-title{margin:0;margin-left:-.03em;font-family:var(--font-display);font-weight:400;font-optical-sizing:none;font-variation-settings:'opsz' 40;
+  font-size:min(16vw,8.6rem);letter-spacing:-.04em;line-height:.9;}
+.live-top{padding:clamp(1rem,2vw,1.6rem) 0 clamp(1.8rem,3vw,2.6rem);}
+.live-state{margin:1.4rem 0 0;}
+.live-alone{min-height:52vh;display:flex;flex-direction:column;justify-content:center;}
+.live-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;margin:1.2rem 0 0;}
+.live-under a{border-bottom:1px solid var(--ink);padding-bottom:3px;}
+.crew{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair);}
+.crew li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:baseline;gap:1rem;padding:clamp(.9rem,1.8vw,1.4rem) 0;border-bottom:1px solid var(--line);}
+.crew b{font-family:var(--font-display);font-weight:400;font-optical-sizing:none;font-variation-settings:'opsz' 30;font-size:clamp(1.9rem,4vw,3.2rem);letter-spacing:-.03em;line-height:1;}
+.live-next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;margin-top:clamp(3rem,6vw,5rem);padding-block:1.6rem 2.2rem;
+  font-family:var(--font-display);font-optical-sizing:none;font-variation-settings:'opsz' 30;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em;line-height:1.1;}
+.live-next a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;}
