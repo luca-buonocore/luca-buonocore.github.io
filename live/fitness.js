@@ -39,17 +39,26 @@
   const paint = (el, mood, fade) => { el.innerHTML = bruno(mood, fade); };
 
   // ── The island ──
-  const isle = document.querySelector('[data-isle]');
-  if (isle) {
-    const { G, TW, TH, TOP, W, H, ITEMS, ANCH, MS, STAGES, PIECES } = LF;
-    const RI = [1, 5, 9, 13, 17], RJ = [2, 6, 10, 14, 18];
+  const isles = document.querySelectorAll('[data-isle]');
+  if (isles.length) {
     const style = document.createElement('style');
     style.textContent = LF.KF;
     document.head.appendChild(style);
+  }
+  // Friends you can visit: made up, like every number on the page.
+  const FRIENDS = [
+    { name: 'Marta', days: 212, mood: 'done' },
+    { name: 'Gio', days: 64, mood: 'hidden' },
+    { name: 'Sara', days: 37, mood: 'idle2' }
+  ];
+  isles.forEach(isle => {
+    const { G, TW, TH, TOP, W, H, ITEMS, ANCH, MS, STAGES, PIECES } = LF;
+    const RI = [1, 5, 9, 13, 17], RJ = [2, 6, 10, 14, 18];
+    const visit = isle.dataset.isle === 'friends', nudged = new Set();
     const $ = s => isle.querySelector(s);
     const view = $('.view'), world = $('.world');
     world.style.width = W + 'px'; world.style.height = H + 'px';
-    const S = { days: 100, mood: 'done', z: 1, px: 0, py: 0 };
+    const S = { days: 100, mood: 'done', z: 1, px: 0, py: 0, f: 0 };
     const Nat = d => STAGES.reduce((n, s) => d >= s[0] ? s[1] : n, 6);
     const gx = (u, v) => G * TW + (u - v) * TW, gy = (u, v) => TOP + (u + v) * TH;
     const box = () => ({ w: view.clientWidth || 340, cy: 120 + ((view.clientHeight || 680) - 212 - 120) / 2 });
@@ -109,10 +118,25 @@
       if (M === 'done' && ms) line = ms[0] === 100 ? 'THE CASTLE! 100 days! I have no words!'
         : ms[0] === 1000 ? 'A THOUSAND DAYS! Look how big we got!'
         : (/^[AEIOU]/.test(ms[1]) ? 'An ' : 'The ') + ms[1] + ' is here! Look at that!';
+      if (visit) {
+        const n = FRIENDS[S.f].name;
+        line = { done: n + ' trained today! Go and see what’s new on the island!',
+          idle2: n + ' has been off for two days. A word from you could help!',
+          hidden: n + '’s island is hidden. Four days off. Ask them back!' }[M];
+        $('.top b').textContent = n + '’s island';
+        $('.gone b').textContent = n + '’s island is hidden';
+        $('.gone span').textContent = 'Four days without training. Only ' + n + ' can bring it back.';
+        isle.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === S.f));
+        const nb = $('.nudge'), sent = $('.sent'), was = nudged.has(S.f);
+        nb.hidden = M === 'done'; nb.disabled = was;
+        nb.textContent = was ? 'Asked. Next ask in 3 days' : 'Ask ' + n + ' to come back';
+        sent.hidden = !was || M === 'done';
+        sent.querySelector('p').textContent = 'Luca stopped by your island and misses you. One active day and it’s all back!';
+      }
       $('.say p').textContent = line;
       paint($('.say .bru'), { done: 'cheer', open: 'happy', idle2: 'low', hidden: 'spent' }[M], { done: 0, open: .3, idle2: .6, hidden: .9 }[M]);
       $('.gone').classList.toggle('on', M === 'hidden');
-      $('.ctl .days').textContent = D;
+      if (!visit) $('.ctl .days').textContent = D;
       isle.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === D));
       isle.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
       isle.querySelectorAll('[data-w]').forEach(b => {
@@ -125,7 +149,9 @@
     isle.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.d) goDay(+b.dataset.d);
+      if (b.dataset.f) { const fr = FRIENDS[+b.dataset.f]; Object.assign(S, { f: +b.dataset.f, days: fr.days, mood: fr.mood, z: 1, px: 0, py: 0 }); build(); camera(); }
+      else if (b.classList.contains('nudge')) { nudged.add(S.f); sheet(); }
+      else if (b.dataset.d) goDay(+b.dataset.d);
       else if (b.dataset.step) goDay(S.days + +b.dataset.step);
       else if (b.dataset.m) { S.mood = b.dataset.m; build(); }
       else if (b.dataset.w) { const d = +b.dataset.w; Object.assign(S, { days: d, mood: 'done' }, focus(d)); build(); camera(); }
@@ -156,9 +182,10 @@
     view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
     view.addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015))); }, { passive: false });
     window.addEventListener('resize', camera);
-    Object.assign(S, focus(100));
+    if (visit) Object.assign(S, { f: 1, days: FRIENDS[1].days, mood: FRIENDS[1].mood });
+    else Object.assign(S, focus(100));
     build(); camera();
-  }
+  });
 
   // ── Bruno's colors, day by day ──
   const ladder = document.querySelector('[data-moods]');

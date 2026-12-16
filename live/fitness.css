@@ -141,3 +141,13 @@
 .wg-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
 .moods .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 @media (max-width:520px){.wonders{grid-template-columns:minmax(0,1fr);}}
+/* ── A friend's island ── */
+.isle-visit{grid-template-columns:minmax(0,1fr);justify-items:center;}
+.isle-visit .ctl{width:min(100%,360px);}
+.isle-visit .nudge{min-height:48px;padding:0 1.2rem;background:var(--live-text);color:#fff;font-weight:700;text-align:center;}
+.isle-visit .nudge:disabled{background:#e4e4e4;color:#6e6e6e;cursor:default;}
+.isle-visit .sent{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 .9rem;padding:1rem;background:#f3f3f3;}
+.isle-visit .sent[hidden]{display:none;}
+.isle-visit .sent .live-icon{grid-row:1 / 3;}
+.isle-visit .sent b{font-size:15px;font-weight:800;}
+.isle-visit .sent p{margin:.1rem 0 0;font-size:15px;line-height:1.45;}
