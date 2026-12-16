@@ -4,13 +4,15 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>LiveFitness · Luca Buonocore</title>
-<meta name="description" content="LiveFitness, a training app with a kettlebell that takes it personally. Building."/>
+<meta name="description" content="LiveFitness, a case study: a fitness app that counts the days you move, never resets, and grows an island out of them. Try the prototype."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css?v=38">
 <link rel="stylesheet" href="live/live.css?v=5">
 <link rel="stylesheet" href="live/brand.css?v=5">
+<link rel="stylesheet" href="live/tale.css?v=7">
+<link rel="stylesheet" href="live/fitness.css?v=3">
 </head>
 <body class="live p-fit">
 
@@ -18,33 +20,188 @@
   <a class="live-back" href="index.html#live" aria-label="Back to the Live ecosystem"><svg class="live-arrow" viewBox="0 0 26 12" aria-hidden="true"><path d="M26 6H1M6.5 .8L1.2 6 6.5 11.2"/></svg><svg class="live-logo" viewBox="11 5 178 88" aria-hidden="true"><path d="M18 5.5V92.5M48 35.5V92.5M128.5 64H181A23 23 0 1 0 174 81"/><path class="v" d="M62.3 35.5H76.8L94 69.9 111.2 35.5H125.7L97.2 92.5H90.8Z"/><circle cx="48" cy="17" r="8.5"/></svg></a>
 </header>
 
-<main class="wrap">
-  <div class="live-top">
+<main>
+  <div class="wrap tale-open">
     <h1 class="live-brand"><img class="live-icon" src="live/brand/icon-fitness.svg" width="128" height="128" alt=""/><span class="live-name">LiveFitness</span></h1>
     <span class="live-bar"></span>
-    <p class="case-tag">A training app with a kettlebell that takes it personally. Bruno celebrates when you train and makes a scene when you skip. How big a scene is up to you.</p>
-    <p class="live-state">Building</p>
+    <p class="tale-lead">Fitness apps reward the hard days. I wanted one that rewards showing up, and doesn’t take it back when you miss one.</p>
+    <p class="tale-text">Solo project, 2026, in design. I wrote the PRD and built a clickable prototype; the app isn’t built yet. What follows is the prototype and the decisions that shaped it, including the ones I got wrong.</p>
   </div>
-  <div class="win gym">
-    <div class="today">
-      <p class="when">Tuesday, week 3</p>
-      <h2>Legs today</h2>
-      <span class="live-bar"></span>
-      <ul class="sets">
-        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Squat<span>4 × 8</span></button></li>
-        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Lunges<span>3 × 10</span></button></li>
-        <li><button type="button" class="set" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4"/></svg></i>Romanian deadlift<span>3 × 8</span></button></li>
+
+  <div class="wrap"><div class="stage lf">
+    <div class="isle" data-isle>
+      <div class="phone">
+        <div class="view" aria-label="The island. Drag to move, pinch or scroll to zoom."><div class="world"></div></div>
+        <div class="top"><div><b>Your island</b><span class="live-bar"></span></div><div class="frz"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#0E0E0E"/><polygon points="12,6 17,9 17,15 12,18 7,15 7,9" fill="#7EF0B0"/></svg>2 freezes</div></div>
+        <div class="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
+        <div class="gone"><b>Island hidden</b><span>Four days without training. Nothing is lost: one active day and it’s back as it was.</span></div>
+        <div class="sheet" aria-live="polite">
+          <div class="n"><b>100</b><span>training days</span></div>
+          <div><div class="nx"><b>Next</b><span></span></div><div class="bar"><i></i></div></div>
+          <div class="say"><span class="bru"></span><p></p></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="row"><p class="lab">Training days</p>
+          <button type="button" class="btn sq" data-step="-1" aria-label="One day less">−</button><span class="days">100</span><button type="button" class="btn sq" data-step="1" aria-label="One day more">+</button>
+          <button type="button" class="btn" data-d="1">1</button><button type="button" class="btn" data-d="25">25</button><button type="button" class="btn" data-d="50">50</button><button type="button" class="btn" data-d="100">100</button><button type="button" class="btn" data-d="1000">1000</button>
+        </div>
+        <div class="row"><p class="lab">Today</p>
+          <button type="button" class="btn" data-m="done">Done</button><button type="button" class="btn" data-m="open">Not yet</button><button type="button" class="btn" data-m="idle2">2 days off</button><button type="button" class="btn" data-m="hidden">4 days off</button>
+        </div>
+        <div><p class="lab">Wonders · tap one to fly there</p>
+          <div class="wonders">
+            <button type="button" data-w="10"><i></i><em>10</em>Plate tower</button><button type="button" data-w="20"><i></i><em>20</em>Gym</button>
+            <button type="button" data-w="30"><i></i><em>30</em>Bruno statue</button><button type="button" data-w="40"><i></i><em>40</em>Kettlebell fountain</button>
+            <button type="button" data-w="50"><i></i><em>50</em>Barbell arch</button><button type="button" data-w="60"><i></i><em>60</em>Plate lighthouse</button>
+            <button type="button" data-w="70"><i></i><em>70</em>Dumbbell windmill</button><button type="button" data-w="80"><i></i><em>80</em>Ferris wheel</button>
+            <button type="button" data-w="90"><i></i><em>90</em>Arena</button><button type="button" data-w="100"><i></i><em>100</em>Castle</button>
+            <button type="button" data-w="1000"><i></i><em>1000</em>Bruno colossus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="live-under"><span>The prototype, rebuilt for this page. Drag the island, pinch or scroll to zoom.</span><a href="https://claude.ai/artifact/GzUB65VFoqkbDMLkUiGNQA" target="_blank" rel="noopener">Open the full prototype, in Italian ↗</a></p>
+  </div></div>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">01 <span>The problem</span></p>
+      <h2>People don’t quit because training is hard. They quit the day the app tells them they failed.</h2>
+    </div>
+    <div class="prose">
+      <p>Most fitness apps measure intensity: the workout, the plan, the personal best. They are built for people who already train. Everyone else opens one on a good Monday, sets up a plan, and the plan is broken by Thursday.</p>
+      <p>Streak apps get the other half right: they bring you back every day. Then you miss one, the counter goes back to zero, and starting over from nothing feels worse than not starting at all.</p>
+    </div>
+  </section>
+
+  <section class="wrap tale-turn">
+    <p class="ch-no">02 <span>The job</span></p>
+    <h2 class="job job-main"><span>When</span> my week is full, <span>I want</span> the small things I do to count, <span>so I can</span> keep moving without planning it, and without starting over.</h2>
+  </section>
+
+  <section class="wrap rivals">
+    <h3>What already gets hired for it</h3>
+    <dl>
+      <div><dt>A training plan app</dt><dd>Tells you exactly what to do and tracks every set.</dd><dd>Asks for goals, a gym and a schedule before you’ve moved once. Miss a session and the plan feels like a debt.</dd></div>
+      <div><dt>A streak app, like Duolingo</dt><dd>A character who cares whether you showed up today, and makes a scene when you didn’t.</dd><dd>One missed day and the number goes back to zero. That’s exactly when people leave.</dd></div>
+    </dl>
+    <p class="tale-text">I kept the second one’s character and threw away its zero. Five decisions came out of that, each with a cost.</p>
+  </section>
+
+  <section class="wrap leaf">
+    <div class="leaf-text">
+      <p class="ch-no">Decision 1 <span>Nothing to set up</span></p>
+      <h3 class="job"><span>When</span> I open the app for the first time, <span>I want to</span> be done already, <span>so I can</span> start by moving, not by filling in forms.</h3>
+      <p>The phone checks, the user doesn’t. A day counts if you do any one of three things, and they are worth the same: the challenge is consistency, not intensity. Any gym counts, and the app finds it on its own.</p>
+      <p class="wrong"><span>What I got wrong</span>My first flow had a setup: choose your gym, set a step goal, pick which activities count. Each step was reasonable; together they were a wall. I removed all of them and fixed the thresholds myself.</p>
+      <p class="cost"><span>The trade-off</span>It only works with location set to Always, so that permission is required, not optional. And there is no “I was at the gym, it didn’t see me” button: if you can type a day in, the number stops meaning anything.</p>
+    </div>
+    <figure>
+      <ul class="rules">
+        <li><b>5,000 steps</b><span>a walk counts</span></li>
+        <li class="or">or</li>
+        <li><b>40 minutes</b><span>inside any gym</span></li>
+        <li class="or">or</li>
+        <li><b>20 minutes</b><span>on a bike, over 12 km/h</span></li>
       </ul>
-      <p class="fact" aria-live="polite">3 exercises, about 45 min.</p>
-      <div class="acts"><button type="button" class="go" data-act="finish">Finish workout</button><button type="button" class="no" data-act="skip">Skip today</button><button type="button" class="no" data-act="again" hidden>Start over</button></div>
+    </figure>
+  </section>
+
+  <section class="wrap leaf flip-side">
+    <div class="leaf-text">
+      <p class="ch-no">Decision 2 <span>One voice, and it turns red</span></p>
+      <h3 class="job"><span>When</span> I skip, <span>I want</span> someone to notice, <span>so I can</span> feel it before I let it slide.</h3>
+      <p>Bruno is a kettlebell with a face, and he has one way of talking: a party when you move, a drama when you don’t. The Live brand never says “I” and never shouts; Bruno is the one exception, on purpose. He never talks about your body.</p>
+      <p>Like Duolingo’s owl, he changes color as the day goes: green when you’re done, yellow by the evening, red as the days off pile up. Try it.</p>
+      <p class="wrong"><span>What I got wrong</span>Twice. First I let the user pick one of four voices, from gentle to full drama; a setting for the personality is a way of not having one. Then, for the worst day, I drew Bruno angry. Duo doesn’t get angry, he gets sad and exhausted. Anger pushes you away; sadness asks you back.</p>
     </div>
-    <div class="side">
-      <div class="bruno"><img src="live/brand/bruno-happy.svg" width="330" height="330" alt="Bruno, a green kettlebell with a face, happy"/></div>
-      <div class="push" aria-live="polite"><img class="live-icon" src="live/brand/icon-fitness.svg" width="44" height="44" alt=""/><b>Bruno</b><p>Legs today! I have been waiting since yesterday!</p></div>
-      <div class="tabs" role="group" aria-label="How Bruno talks to you"><button type="button" data-mood="gentle" aria-pressed="false">Gentle</button><button type="button" data-mood="dry" aria-pressed="false">Dry</button><button type="button" data-mood="wry" aria-pressed="false">Wry</button><button type="button" data-mood="drama" aria-pressed="true">Full drama</button></div>
+    <figure class="lf moods" data-moods>
+      <span class="bru"></span>
+      <div class="ramp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="push" aria-live="polite"><img class="live-icon" src="live/brand/icon-fitness.svg" width="44" height="44" alt=""/><b>Bruno</b><p></p></div>
+      <div class="row">
+        <button type="button" class="btn" data-s="done">Done</button><button type="button" class="btn" data-s="open">Afternoon</button><button type="button" class="btn" data-s="remind">8 pm</button><button type="button" class="btn" data-s="idle2">2 days off</button><button type="button" class="btn" data-s="hidden">4 days off</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="wrap tale-end">
+    <p class="tale-big">0</p>
+    <div>
+      <p class="ch-no">Decision 3 <span>Count days, never reset</span></p>
+      <p class="tale-end-lead">times the number goes back to zero.</p>
+      <p class="tale-text">The prototype started with “days in a row”, like every streak. Walking through the flow end to end, I found the moment it fails: someone who trained for 46 days misses a week and sees a 0. The app has just told them all of it was for nothing. So the number counts training days in total, and it only goes up.</p>
+      <p class="tale-text cost"><span>The trade-off</span>Without a streak to lose, the pressure has to come from somewhere else. It comes from Bruno’s mood, which still drops with every day off, and from freezes: you earn one every seven active days, up to two, and a freeze covers a missed day for Bruno and for the island.</p>
     </div>
-  </div>
-  <p class="win-note">Illustration. Whatever the level, Bruno never talks about your body.</p>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">Decision 4 <span>Something to build</span></p>
+      <h2>A number that only grows needs something you can watch growing.</h2>
+    </div>
+    <div class="prose">
+      <p>The idea came before the prototype: every active day earns a weight, and the weights build a village, with tiny people walking around it. The first version was flat, a strip of little houses. It worked, and it was dull enough to make you cry. A reward nobody wants to look at isn’t a reward.</p>
+      <p>Instead of polishing it, I tried three directions that changed everything at once: the view, the material, the way it grows.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="dirs">
+      <figure class="pick"><img src="live/fitness/direction-island.webp" width="264" height="554" loading="lazy" alt="Direction A: an isometric green island with kettlebell houses"/><figcaption><b>A · Island</b>Isometric and volumetric, like Bruno. Warm, and it feels like yours. The costliest to draw. Chosen.</figcaption></figure>
+      <figure><img src="live/fitness/direction-model.webp" width="264" height="554" loading="lazy" alt="Direction B: a white architectural model with one green piece"/><figcaption><b>B · Model</b>A white architectural model you can rotate. The cleanest fit with the brand, and the coldest.</figcaption></figure>
+      <figure><img src="live/fitness/direction-plate.webp" width="264" height="554" loading="lazy" alt="Direction C: a weight plate seen from above, filling up in rings"/><figcaption><b>C · Plate</b>A weight plate seen from above, filling ring by ring. Reads at a glance, but it’s a chart, not a place.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">Decision 5 <span>Rhythm, not just volume</span></p>
+      <h3 class="job"><span>When</span> I’ve been coming back for weeks, <span>I want</span> something to look forward to, <span>so I can</span> keep going after it stops being new.</h3>
+    </div>
+    <div class="prose">
+      <p>A house a day is volume, and volume gets repetitive by the third week. So every ten days a wonder arrives, built out of gym equipment, from a tower of plates to a ferris wheel, and day 100 brings a castle. When the island is full it grows, and new streets arrive to fill.</p>
+      <p>Day 1,000 brings the Bruno colossus. A thousand days in, the user is in serious shape, and the island should be as over the top as Bruno is.</p>
+      <p class="cost"><span>The trade-off</span>Progress never disappears, but after four days off the island hides, and only a training day brings it back. It’s the one stick in the product, and it costs nothing you’ve built.</p>
+    </div>
+  </section>
+
+  <section class="wrap leaf">
+    <div class="leaf-text">
+      <p class="ch-no">On the home screen <span>The widget</span></p>
+      <h3 class="job"><span>When</span> I pick up my phone, <span>I want to</span> see where today stands, <span>so I can</span> act on it without opening anything.</h3>
+      <p>Three sizes, the same facts: the number, today’s progress and Bruno in today’s color. The large one adds the week.</p>
+      <p class="cost"><span>The trade-off</span>The island isn’t the widget. It’s the best thing in the app and it would be unreadable in a small square. The widget carries Bruno; the island is what you open the app for.</p>
+    </div>
+    <figure class="lf" data-widgets>
+      <div class="wg"></div>
+      <div class="wg-row">
+        <button type="button" class="btn" data-k="done">Done</button><button type="button" class="btn" data-k="going">Afternoon</button><button type="button" class="btn" data-k="remind">8 pm</button><button type="button" class="btn" data-k="off">3 days off</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">03 <span>Where it stands</span></p>
+      <h2>A prototype, not a product. Next, find out whether the island brings people back.</h2>
+    </div>
+    <div class="prose">
+      <p>Everything on this page is a prototype: the flow from the first screen to midnight, Bruno’s colors, the island, the widgets. Nobody uses it yet, and every number on it is made up.</p>
+      <p>The first bet to test is the one the whole product rests on: after a missed week, does someone who sees their island come back sooner than someone who sees a zero? A handful of people, two weeks, and a close look at the day after their first gap.</p>
+    </div>
+  </section>
+
+  <section class="wrap leaf-two act">
+    <div>
+      <p class="ch-no">04 <span>What I learned</span></p>
+      <h2>Make the gap hurt, never the past.</h2>
+    </div>
+    <div class="prose">
+      <p>Every decision that stayed does one of two things: it makes today matter, or it keeps what you’ve already done safe. Bruno turning red and the island hiding are about today. The number that never resets, the freezes and the castle that’s still there when you come back are about the past. What I dropped, the setup, the four voices, the angry Bruno, did neither.</p>
+    </div>
+  </section>
 </main>
 
 <nav class="wrap live-next" aria-label="The other Live products">
@@ -52,6 +209,7 @@
   <a class="p-bot" href="livebot.html"><img class="live-icon" src="live/brand/icon-bot.svg" width="44" height="44" alt=""/><span class="live-name">LiveBot</span></a>
 </nav>
 
-<script src="live/fitness.js?v=1"></script>
+<script src="live/fitness-data.js?v=1"></script>
+<script src="live/fitness.js?v=3"></script>
 </body>
 </html>
